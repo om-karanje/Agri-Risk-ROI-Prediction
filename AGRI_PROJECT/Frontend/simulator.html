@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What-If Crop Simulator – AgriSampada</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+</head>
+<body data-page="simulator">
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="/dashboard" class="brand-wrapper" id="brand-link">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10v1a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-1a10 10 0 0 1 10-10z"></path>
+            <path d="M12 12v9"></path>
+            <path d="m8 17 4-4 4 4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" data-i18n="brand_name">AgriSampada</div>
+          <div class="brand-subtitle" data-i18n="brand_tagline">Smart Crop Risk, Yield & Revenue Platform</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/dashboard" class="nav-link" data-i18n="nav_dashboard">Dashboard</a>
+        <a href="/simulator" class="nav-link active" data-i18n="nav_simulator">Crop Simulator</a>
+        <a href="/target-path" class="nav-link" data-i18n="nav_target_path">Income Goal</a>
+        <a href="/portfolio" class="nav-link" data-i18n="nav_portfolio">Crop Mix</a>
+        <a href="/survival" class="nav-link" data-i18n="nav_survival">Weather Check</a>
+        <a href="/strategy" class="nav-link" data-i18n="nav_strategy">Farm Plan</a>
+        <a href="/history" class="nav-link" data-i18n="nav_history">History</a>
+        <a href="/audit" class="nav-link" data-i18n="nav_audit">Accuracy</a>
+      </nav>
+
+      <div class="nav-auth">
+        <div class="user-badge" id="user-profile-badge">
+          <span class="user-status-dot"></span>
+          <span id="user-display-name" data-i18n="welcome_farmer">Farmer</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-logout" data-i18n="btn_logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <h1 class="page-title" data-i18n="sim_title">Try Another Crop Plan</h1>
+      <p class="page-subtitle" data-i18n="sim_subtitle">See how changing your crop, soil, rainfall, temperature, or land size affects your harvest and income</p>
+    </div>
+
+    <!-- Shared Active Farm Profile Bar -->
+    <div class="farm-context-bar" id="farm-context-bar"></div>
+
+    <section class="simulator-section" id="simulator-section" style="margin-top: 0;">
+      <div class="card">
+        <div class="simulator-controls-grid">
+          <div class="form-group">
+            <label class="form-label" for="sim-crop" data-i18n="lbl_sim_crop">Change Crop</label>
+            <select id="sim-crop" class="form-select"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sim-soil" data-i18n="lbl_sim_soil">Change Soil</label>
+            <select id="sim-soil" class="form-select"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sim-rain" data-i18n="lbl_sim_rain">Simulate Rainfall (mm)</label>
+            <input type="number" id="sim-rain" class="form-input" value="1100">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sim-temp" data-i18n="lbl_sim_temp">Simulate Temperature (°C)</label>
+            <input type="number" id="sim-temp" class="form-input" step="0.5" value="26.0">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sim-area" data-i18n="lbl_sim_area">Adjust Area (Acres)</label>
+            <input type="number" id="sim-area" class="form-input" step="0.5" value="2.5">
+          </div>
+        </div>
+
+        <div class="text-center mb-4">
+          <button class="btn btn-primary btn-lg" id="btn-run-sim">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span data-i18n="btn_simulate">Recalculate & Compare</span>
+          </button>
+        </div>
+
+        <!-- Side-by-Side Simulation Comparison Card -->
+        <div id="sim-results-wrapper" class="hidden">
+          <div class="sim-comparison-card">
+            <div class="sim-plan-col">
+              <div class="sim-plan-title" data-i18n="sim_col_current">Current Plan</div>
+              <div style="font-size: 18px; font-weight: 700;" id="sim-curr-crop">--</div>
+              <div class="alt-metric-item"><span data-i18n="lbl_alt_yield">Yield:</span> <strong id="sim-curr-yield">--</strong></div>
+              <div class="alt-metric-item"><span data-i18n="lbl_alt_revenue">Expected Revenue:</span> <strong id="sim-curr-rev">--</strong></div>
+              <div class="alt-metric-item"><span data-i18n="lbl_alt_risk">Risk Level:</span> <strong id="sim-curr-risk">--</strong></div>
+            </div>
+
+            <div class="sim-vs-divider">VS</div>
+
+            <div class="sim-plan-col">
+              <div class="sim-plan-title" style="color: var(--accent-gold);" data-i18n="sim_col_new">New Proposed Plan</div>
+              <div style="font-size: 18px; font-weight: 700;" id="sim-new-crop">--</div>
+              <div class="alt-metric-item"><span data-i18n="lbl_alt_yield">Yield:</span> <strong id="sim-new-yield">--</strong></div>
+              <div class="alt-metric-item"><span data-i18n="lbl_alt_revenue">Expected Revenue:</span> <strong id="sim-new-rev">--</strong></div>
+              <div class="alt-metric-item"><span data-i18n="lbl_alt_risk">Risk Level:</span> <strong id="sim-new-risk">--</strong></div>
+            </div>
+          </div>
+
+          <div class="sim-deltas-row">
+            <div class="delta-box">
+              <div class="delta-lbl" data-i18n="diff_yield">Yield Change:</div>
+              <div class="delta-val" id="sim-delta-yield">--</div>
+            </div>
+            <div class="delta-box">
+              <div class="delta-lbl" data-i18n="diff_revenue">Revenue Change:</div>
+              <div class="delta-val" id="sim-delta-rev">--</div>
+            </div>
+            <div class="delta-box">
+              <div class="delta-lbl" data-i18n="diff_risk">Risk Score Change:</div>
+              <div class="delta-val" id="sim-delta-risk">--</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="floating-lang-switcher" id="floating-lang-switcher">
+    <div class="lang-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+    </div>
+    <button class="lang-btn active" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="mr">मराठी</button>
+    <button class="lang-btn" data-lang="hi">हिंदी</button>
+  </div>
+
+  <script src="js/i18n.js?v=3"></script>
+  <script src="js/charts.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>

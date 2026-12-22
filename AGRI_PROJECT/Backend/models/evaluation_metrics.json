@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "training_period": "2013-2022",
+    "train_samples": 47345,
+    "validation_period": "2023",
+    "val_samples": 5611,
+    "test_period": "2024",
+    "test_samples": 5229,
+    "features_used": 32,
+    "best_classification_model": "Random Forest",
+    "best_yield_regression_model": "LightGBM Regressor",
+    "training_completed": "2026-10-01T19:50:21.080209"
+  },
+  "classification_models": {
+    "Logistic Regression": {
+      "accuracy": 0.6268044911780432,
+      "precision": 0.6253393665158371,
+      "recall": 0.993101465938488,
+      "f1": 0.7674366948023101,
+      "roc_auc": 0.6066055944350099,
+      "pr_auc": 0.6890132054848105,
+      "specificity": 0.029080675422138838,
+      "brier_score": 0.23221979640287047
+    },
+    "Decision Tree": {
+      "accuracy": 0.6218142933523436,
+      "precision": 0.6484357908553927,
+      "recall": 0.8519689565967232,
+      "f1": 0.7363975155279503,
+      "roc_auc": 0.5899167451775785,
+      "pr_auc": 0.6881034694696864,
+      "specificity": 0.24624765478424016,
+      "brier_score": 0.23886273195763597
+    },
+    "Random Forest": {
+      "accuracy": 0.6405275351987169,
+      "precision": 0.6436713836477987,
+      "recall": 0.9413624604771486,
+      "f1": 0.7645616902066067,
+      "roc_auc": 0.6475533042802514,
+      "pr_auc": 0.740760393969375,
+      "specificity": 0.14962476547842402,
+      "brier_score": 0.2220160603903196
+    },
+    "LightGBM": {
+      "accuracy": 0.6394582070932098,
+      "precision": 0.6478472786352559,
+      "recall": 0.9169301523426272,
+      "f1": 0.7592526478638582,
+      "roc_auc": 0.6307633390803141,
+      "pr_auc": 0.7310833444323063,
+      "specificity": 0.18667917448405252,
+      "brier_score": 0.2250826509441021
+    }
+  },
+  "calibrated_test_metrics": {
+    "accuracy": 0.6544272327404858,
+    "precision": 0.6544272327404858,
+    "recall": 1.0,
+    "f1": 0.7911224135938042,
+    "roc_auc": 0.3631117315382061,
+    "pr_auc": 0.5660827388372633,
+    "specificity": 0.0,
+    "brier_score": 0.23385775741977474
+  },
+  "regression_models": {
+    "Ridge Regression": {
+      "mae": 3852.1352889611408,
+      "rmse": 8304.459960564342,
+      "r2": 0.8041629368310054
+    },
+    "Decision Tree Regressor": {
+      "mae": 988.4067711596003,
+      "rmse": 3055.185853572381,
+      "r2": 0.9734938064074937
+    },
+    "Random Forest Regressor": {
+      "mae": 875.5796048763234,
+      "rmse": 2645.9271634715533,
+      "r2": 0.9801194742026255
+    },
+    "LightGBM Regressor": {
+      "mae": 916.8861532440691,
+      "rmse": 2552.5428277771352,
+      "r2": 0.981498021501662
+    }
+  },
+  "regression_test_metrics": {
+    "mae": 977.8995250061548,
+    "rmse": 2670.0991611119885,
+    "r2": 0.9801611300158611
+  }
+}

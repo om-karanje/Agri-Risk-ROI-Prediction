@@ -1,6 +1,25 @@
-# Phase 2 --- Data Acquisition & Preprocessing (ETL Pipeline)
+# AgriRisk and ROI Prediction
 
-## AgriRisk and ROI Prediction
+This repository combines the Phase 2 agricultural data-preprocessing pipeline with the AgriSampada machine-learning application.
+
+## Run the application
+
+From the repository root, with Python 3.10–3.13 installed:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:SECRET_KEY = (.\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))")
+.\.venv\Scripts\python.exe AGRI_PROJECT\Backend\app.py
+```
+
+Open `http://127.0.0.1:5000` and register a local account. The secret key above is temporary for this shell; configure a persistent secret through your hosting provider's environment/secret settings for deployment. Never commit it.
+
+The app serves its frontend, API, and pretrained model files from `AGRI_PROJECT`. The curated ML handoff datasets are in `AGRI_PROJECT/Datasets`. The ETL notebooks, scripts, and their generated files under `data/raw` and `data/processed` document the upstream pipeline; raw and generated ETL files are intentionally not included in Git.
+
+Do not commit `AGRI_PROJECT/Backend/data/users.json` or `history.json`: they contain account and prediction-history data and are created locally as the app is used. See [the complete application guide](AGRI_PROJECT/AGRISAMPADA_COMPLETE_PROJECT_GUIDE.md) for the frontend/backend workflow.
+
+## Phase 2 --- Data Acquisition & Preprocessing (ETL Pipeline)
 
 This phase prepares the agricultural dataset for downstream
 machine-learning model training.
@@ -248,7 +267,7 @@ using:
 Therefore:
 
 ``` text
-yield_q_acre = yield_kg_ha × 2.47105381 / 100
+yield_q_acre = yield_kg_ha / 247.105381
 ```
 
 This conversion is used consistently for financial calculations.

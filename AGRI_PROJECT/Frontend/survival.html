@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Survival Simulator – AgriSampada</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+</head>
+<body data-page="survival">
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="/dashboard" class="brand-wrapper" id="brand-link">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10v1a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-1a10 10 0 0 1 10-10z"></path>
+            <path d="M12 12v9"></path>
+            <path d="m8 17 4-4 4 4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" data-i18n="brand_name">AgriSampada</div>
+          <div class="brand-subtitle" data-i18n="brand_tagline">Smart Crop Risk, Yield & Revenue Platform</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/dashboard" class="nav-link" data-i18n="nav_dashboard">Dashboard</a>
+        <a href="/simulator" class="nav-link" data-i18n="nav_simulator">Crop Simulator</a>
+        <a href="/target-path" class="nav-link" data-i18n="nav_target_path">Income Goal</a>
+        <a href="/portfolio" class="nav-link" data-i18n="nav_portfolio">Crop Mix</a>
+        <a href="/survival" class="nav-link active" data-i18n="nav_survival">Weather Check</a>
+        <a href="/strategy" class="nav-link" data-i18n="nav_strategy">Farm Plan</a>
+        <a href="/history" class="nav-link" data-i18n="nav_history">History</a>
+        <a href="/audit" class="nav-link" data-i18n="nav_audit">Accuracy</a>
+      </nav>
+
+      <div class="nav-auth">
+        <div class="user-badge" id="user-profile-badge">
+          <span class="user-status-dot"></span>
+          <span id="user-display-name" data-i18n="welcome_farmer">Farmer</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-logout" data-i18n="btn_logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <div class="decision-center-badge">
+        <span>🛡️ WEATHER SHOCK CHECK</span>
+      </div>
+      <h1 class="page-title" data-i18n="survival_title">Weather & Shock Safety Check</h1>
+      <p class="page-subtitle" data-i18n="survival_subtitle">Check if your crop income stays safe during drought, heavy rain, heatwaves, or cold weather</p>
+    </div>
+
+    <!-- Shared Active Farm Profile Bar -->
+    <div class="farm-context-bar" id="farm-context-bar"></div>
+
+    <div class="card decision-center-card">
+      <!-- Target Revenue Strip -->
+      <div class="target-revenue-strip">
+        <div class="target-revenue-input-group">
+          <label for="global-target-revenue" class="target-input-label" data-i18n="target_revenue_lbl">Financial Target (₹):</label>
+          <div class="target-input-wrapper">
+            <span class="currency-prefix">₹</span>
+            <input type="number" id="global-target-revenue" class="form-input" min="10000" step="10000" value="400000" placeholder="e.g. 400000">
+          </div>
+        </div>
+        <div class="target-quick-pills">
+          <span class="quick-lbl" data-i18n="target_path_quick_title">Set Revenue Target:</span>
+          <button type="button" class="pill-btn target-preset-btn" data-target="250000">₹2.5L</button>
+          <button type="button" class="pill-btn target-preset-btn" data-target="400000">₹4.0L</button>
+          <button type="button" class="pill-btn target-preset-btn" data-target="600000">₹6.0L</button>
+          <button type="button" class="pill-btn target-preset-btn" data-target-mult="1.25" data-i18n="target_current_plus_25">+25% Target</button>
+          <button type="button" class="pill-btn target-preset-btn" data-target-mult="1.50" data-i18n="target_current_plus_50">+50% Target</button>
+        </div>
+      </div>
+
+      <div class="tab-action-row mb-4">
+        <div>
+          <h3 class="card-title" style="font-size: 18px;" data-i18n="financial_resilience">Overall Weather Safety Score</h3>
+          <p class="card-subtitle" style="font-size: 13px;">Shows minimum yield needed and how your crop performs under 7 weather conditions</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-trigger-survival">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span data-i18n="btn_run_survival">Run Survival Stress Test</span>
+        </button>
+      </div>
+
+      <div class="survival-results-wrapper hidden" id="survival-results-content">
+        <div class="survival-summary-grid mb-4">
+          <div class="card resilience-hero-card" id="resilience-meter-mount"></div>
+
+          <div class="card survival-stats-card">
+            <div class="survival-stat-item">
+              <span class="text-muted" data-i18n="best_case">Best-Case Scenario:</span>
+              <strong id="surv-best-rev" style="color: var(--risk-low);">--</strong>
+            </div>
+            <div class="survival-stat-item">
+              <span class="text-muted" data-i18n="worst_case">Worst-Case Stress Scenario:</span>
+              <strong id="surv-worst-rev" style="color: var(--risk-high);">--</strong>
+            </div>
+            <div class="survival-stat-item">
+              <span class="text-muted" data-i18n="average_revenue">Average Scenario Revenue:</span>
+              <strong id="surv-avg-rev">--</strong>
+            </div>
+            <div class="survival-stat-item">
+              <span class="text-muted" data-i18n="revenue_range">Stress Revenue Range:</span>
+              <strong id="surv-range-rev">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="tolerance-callout-card mb-4" id="tolerance-container">
+          <div class="tolerance-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span data-i18n="tolerance_title">Break-Even & Climate Tolerance Thresholds</span>
+          </div>
+          <div class="tolerance-body">
+            <div class="tolerance-line">
+              <span data-i18n="min_required_yield">Minimum Required Yield to Cover Target:</span>
+              <strong id="tol-min-yield">--</strong>
+            </div>
+            <div class="tolerance-line" id="tol-rain-statement">--</div>
+            <div class="tolerance-line" id="tol-temp-statement">--</div>
+          </div>
+        </div>
+
+        <div class="scenarios-grid" id="survival-scenarios-container"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="floating-lang-switcher" id="floating-lang-switcher">
+    <div class="lang-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+    </div>
+    <button class="lang-btn active" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="mr">मराठी</button>
+    <button class="lang-btn" data-lang="hi">हिंदी</button>
+  </div>
+
+  <script src="js/i18n.js?v=3"></script>
+  <script src="js/charts.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>

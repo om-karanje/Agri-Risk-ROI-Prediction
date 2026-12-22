@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Portfolio Optimizer – AgriSampada</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+</head>
+<body data-page="portfolio">
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="/dashboard" class="brand-wrapper" id="brand-link">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10v1a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-1a10 10 0 0 1 10-10z"></path>
+            <path d="M12 12v9"></path>
+            <path d="m8 17 4-4 4 4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" data-i18n="brand_name">AgriSampada</div>
+          <div class="brand-subtitle" data-i18n="brand_tagline">Smart Crop Risk, Yield & Revenue Platform</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/dashboard" class="nav-link" data-i18n="nav_dashboard">Dashboard</a>
+        <a href="/simulator" class="nav-link" data-i18n="nav_simulator">Crop Simulator</a>
+        <a href="/target-path" class="nav-link" data-i18n="nav_target_path">Income Goal</a>
+        <a href="/portfolio" class="nav-link active" data-i18n="nav_portfolio">Crop Mix</a>
+        <a href="/survival" class="nav-link" data-i18n="nav_survival">Weather Check</a>
+        <a href="/strategy" class="nav-link" data-i18n="nav_strategy">Farm Plan</a>
+        <a href="/history" class="nav-link" data-i18n="nav_history">History</a>
+        <a href="/audit" class="nav-link" data-i18n="nav_audit">Accuracy</a>
+      </nav>
+
+      <div class="nav-auth">
+        <div class="user-badge" id="user-profile-badge">
+          <span class="user-status-dot"></span>
+          <span id="user-display-name" data-i18n="welcome_farmer">Farmer</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-logout" data-i18n="btn_logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <div class="decision-center-badge">
+        <span>📊 SMART CROP MIX</span>
+      </div>
+      <h1 class="page-title" data-i18n="portfolio_title">Best Crop Mix for Your Land</h1>
+      <p class="page-subtitle" data-i18n="portfolio_subtitle">Divide your land across multiple crops to earn steady income and reduce weather risk</p>
+    </div>
+
+    <!-- Shared Active Farm Profile Bar -->
+    <div class="farm-context-bar" id="farm-context-bar"></div>
+
+    <div class="card decision-center-card">
+      <!-- Target Revenue Strip -->
+      <div class="target-revenue-strip">
+        <div class="target-revenue-input-group">
+          <label for="global-target-revenue" class="target-input-label" data-i18n="target_revenue_lbl">Financial Target (₹):</label>
+          <div class="target-input-wrapper">
+            <span class="currency-prefix">₹</span>
+            <input type="number" id="global-target-revenue" class="form-input" min="10000" step="10000" value="400000" placeholder="e.g. 400000">
+          </div>
+        </div>
+        <div class="target-quick-pills">
+          <span class="quick-lbl" data-i18n="target_path_quick_title">Set Revenue Target:</span>
+          <button type="button" class="pill-btn target-preset-btn" data-target="250000">₹2.5L</button>
+          <button type="button" class="pill-btn target-preset-btn" data-target="400000">₹4.0L</button>
+          <button type="button" class="pill-btn target-preset-btn" data-target="600000">₹6.0L</button>
+          <button type="button" class="pill-btn target-preset-btn" data-target-mult="1.25" data-i18n="target_current_plus_25">+25% Target</button>
+          <button type="button" class="pill-btn target-preset-btn" data-target-mult="1.50" data-i18n="target_current_plus_50">+50% Target</button>
+        </div>
+      </div>
+
+      <!-- Portfolio Controls -->
+      <div class="portfolio-controls-card mb-4">
+        <div class="portfolio-controls-grid">
+          <div class="form-group">
+            <label class="form-label" for="port-area-input" data-i18n="lbl_area">Farm Area (Acres)</label>
+            <input type="number" id="port-area-input" class="form-input" min="0.5" step="0.5" value="2.5">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="risk_preference">Risk Preference:</label>
+            <div class="pref-radio-group">
+              <label class="pref-radio-label">
+                <input type="radio" name="port-pref" value="conservative">
+                <span data-i18n="pref_conservative">Conservative</span>
+              </label>
+              <label class="pref-radio-label">
+                <input type="radio" name="port-pref" value="balanced" checked>
+                <span data-i18n="pref_balanced">Balanced</span>
+              </label>
+              <label class="pref-radio-label">
+                <input type="radio" name="port-pref" value="aggressive">
+                <span data-i18n="pref_aggressive">Aggressive</span>
+              </label>
+            </div>
+          </div>
+          <div class="portfolio-action-col">
+            <button type="button" class="btn btn-primary btn-full" id="btn-run-portfolio">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              <span data-i18n="btn_optimize">Optimize Farm Portfolio</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio Results -->
+      <div class="portfolio-results-wrapper hidden" id="portfolio-results-content">
+        <div class="portfolio-summary-metrics mb-4">
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title" data-i18n="expected_portfolio_revenue">Expected Portfolio Revenue</span>
+              <div class="metric-icon-box icon-revenue">₹</div>
+            </div>
+            <div class="metric-value-large" style="color: var(--accent-gold);" id="port-res-revenue">--</div>
+            <div class="metric-detail" id="port-res-target-status">--</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title" data-i18n="portfolio_risk">Portfolio Risk</span>
+              <div class="metric-icon-box icon-yield">⚡</div>
+            </div>
+            <div class="metric-value-large" id="port-res-risk">--</div>
+            <div class="metric-detail" id="port-res-risk-level">--</div>
+          </div>
+        </div>
+
+        <div class="card mb-4" style="background: rgba(15, 23, 42, 0.6);">
+          <h4 class="card-title" style="font-size: 16px; margin-bottom: 12px;" data-i18n="land_allocation">Land Allocation</h4>
+          <div id="portfolio-allocation-chart-mount"></div>
+        </div>
+
+        <div class="table-responsive mb-4">
+          <table class="data-table" id="portfolio-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_crop_name">Crop</th>
+                <th data-i18n="th_alloc_area">Allocated Area</th>
+                <th data-i18n="th_yield_per_acre">Predicted Yield</th>
+                <th data-i18n="th_rev_per_acre">Revenue / Acre</th>
+                <th data-i18n="th_total_crop_rev">Total Crop ₹</th>
+                <th data-i18n="th_risk_rating">Risk Rating</th>
+                <th data-i18n="th_rev_contrib">Contribution</th>
+              </tr>
+            </thead>
+            <tbody id="portfolio-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="comparison-plans-section mt-4">
+          <h4 class="card-title" style="font-size: 16px; margin-bottom: 8px;" data-i18n="comparison_plans_title">Strategy Comparison: Feasible Land Allocation Options</h4>
+          <div class="comp-plans-grid" id="comp-plans-container"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="floating-lang-switcher" id="floating-lang-switcher">
+    <div class="lang-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+    </div>
+    <button class="lang-btn active" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="mr">मराठी</button>
+    <button class="lang-btn" data-lang="hi">हिंदी</button>
+  </div>
+
+  <script src="js/i18n.js?v=3"></script>
+  <script src="js/charts.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>
