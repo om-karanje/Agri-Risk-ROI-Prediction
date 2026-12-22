@@ -15,9 +15,21 @@ data/raw/
 *.xlsx
 *.zip
 
+<<<<<<< HEAD
 # Generated datasets
 data/processed/
 
+=======
+# Publish the curated ML handoff data, not local/raw ETL inputs.
+!AGRI_PROJECT/Datasets/*.csv
+
+# Generated datasets
+data/processed/
+
+# Local farmer accounts and prediction history contain personal data.
+AGRI_PROJECT/Backend/data/*.json
+
+>>>>>>> data-etl
 # OS
 .DS_Store
 Thumbs.db

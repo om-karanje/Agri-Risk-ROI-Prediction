@@ -1,0 +1,34 @@
+feature,role,feature_group,data_type,missing_rows,unique_values,description
+state,feature,categorical,str,0,34,State name.
+district,feature,categorical,str,0,745,District name.
+crop,feature,categorical,str,0,12,Crop category.
+season,feature,categorical,str,0,1,Agricultural season/category.
+soil_type,feature,categorical,str,0,4,Dominant soil texture class.
+support_price_type,feature,categorical,str,0,2,MSP for non-sugarcane crops; FRP for sugarcane.
+year,feature,numeric,Int64,0,11,Agricultural year represented by starting year.
+area_ha,feature,numeric,float64,0,24336,Cultivated area in hectares.
+historical_10yr_baseline_yield_kg_ha,feature,numeric,float64,0,35221,Mean yield from previous up to 10 agricultural years for State + District + Crop + Soil Type.
+historical_baseline_year_count,feature,numeric,int64,0,10,Number of historical years contributing to baseline.
+historical_baseline_start_year,feature,numeric,float64,0,11,Earliest year contributing to baseline.
+historical_baseline_end_year,feature,numeric,float64,0,11,Latest year contributing to baseline.
+historical_baseline_yield_q_acre,feature,numeric,float64,0,35221,Historical baseline yield in quintals per acre.
+support_price_rs_per_quintal,feature,numeric,int64,0,118,Government support-price benchmark in rupees per quintal.
+clayey_fraction,feature,numeric,float64,0,525,Clayey soil fraction.
+clayey_skeletal_fraction,feature,numeric,float64,0,166,Clayey skeletal soil fraction.
+loamy_fraction,feature,numeric,float64,0,609,Loamy soil fraction.
+sandy_fraction,feature,numeric,float64,0,232,Sandy soil fraction.
+annual_rainfall_mm,feature,numeric,float64,0,5171,Annual rainfall from NASA POWER.
+annual_mean_temp_c,feature,numeric,float64,0,3924,Annual mean 2 m temperature in degrees Celsius.
+annual_max_temp_c,feature,numeric,float64,0,4257,Annual maximum 2 m temperature in degrees Celsius.
+annual_min_temp_c,feature,numeric,float64,0,4257,Annual minimum 2 m temperature in degrees Celsius.
+annual_relative_humidity_pct,feature,numeric,float64,0,5026,Annual relative humidity percentage.
+annual_wind_speed_m_s,feature,numeric,float64,0,2805,Annual 10 m wind speed in metres per second.
+annual_solar_radiation,feature,numeric,float64,0,2376,Annual NASA POWER surface solar radiation measure.
+monsoon_rainfall_mm,feature,numeric,float64,0,5167,Monsoon-period rainfall in millimetres.
+monsoon_mean_temp_c,feature,numeric,float64,0,3008,Monsoon-period mean temperature.
+monsoon_max_temp_c,feature,numeric,float64,0,3471,Monsoon-period maximum temperature.
+monsoon_min_temp_c,feature,numeric,float64,0,2661,Monsoon-period minimum temperature.
+monsoon_relative_humidity_pct,feature,numeric,float64,0,4438,Monsoon-period relative humidity.
+monsoon_wind_speed_m_s,feature,numeric,float64,0,1888,Monsoon-period 10 m wind speed.
+monsoon_solar_radiation,feature,numeric,float64,0,1900,Monsoon-period NASA POWER surface solar radiation measure.
+success_label,target,target,float64,0,2,Binary target: 1 when actual revenue meets/exceeds historical target revenue; 0 otherwise.

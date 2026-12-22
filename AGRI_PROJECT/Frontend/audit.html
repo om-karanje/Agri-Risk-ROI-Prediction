@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Validation & Quality Audit – AgriSampada</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+</head>
+<body data-page="audit">
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="/dashboard" class="brand-wrapper" id="brand-link">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10v1a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-1a10 10 0 0 1 10-10z"></path>
+            <path d="M12 12v9"></path>
+            <path d="m8 17 4-4 4 4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" data-i18n="brand_name">AgriSampada</div>
+          <div class="brand-subtitle" data-i18n="brand_tagline">Smart Crop Risk, Yield & Revenue Platform</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/dashboard" class="nav-link" data-i18n="nav_dashboard">Dashboard</a>
+        <a href="/simulator" class="nav-link" data-i18n="nav_simulator">Crop Simulator</a>
+        <a href="/target-path" class="nav-link" data-i18n="nav_target_path">Income Goal</a>
+        <a href="/portfolio" class="nav-link" data-i18n="nav_portfolio">Crop Mix</a>
+        <a href="/survival" class="nav-link" data-i18n="nav_survival">Weather Check</a>
+        <a href="/strategy" class="nav-link" data-i18n="nav_strategy">Farm Plan</a>
+        <a href="/history" class="nav-link" data-i18n="nav_history">History</a>
+        <a href="/audit" class="nav-link active" data-i18n="nav_audit">Accuracy</a>
+      </nav>
+
+      <div class="nav-auth">
+        <div class="user-badge" id="user-profile-badge">
+          <span class="user-status-dot"></span>
+          <span id="user-display-name" data-i18n="welcome_farmer">Farmer</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-logout" data-i18n="btn_logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <div class="decision-center-badge">
+        <span>🛡️ DATA & ACCURACY CHECK</span>
+      </div>
+      <h1 class="page-title" data-i18n="audit_title">How Accurate Are These Predictions?</h1>
+      <p class="page-subtitle" data-i18n="audit_subtitle">Tested on real 2013–2024 Indian district crop and weather records</p>
+    </div>
+
+    <!-- Audit Metadata KPI Summary -->
+    <div class="audit-meta-grid" id="audit-meta-grid">
+      <div class="audit-meta-card">
+        <div class="audit-meta-label">Training Period</div>
+        <div class="audit-meta-value" id="audit-meta-train">2013-2022</div>
+      </div>
+      <div class="audit-meta-card">
+        <div class="audit-meta-label">Validation / Test Split</div>
+        <div class="audit-meta-value" id="audit-meta-split">2023 / 2024</div>
+      </div>
+      <div class="audit-meta-card">
+        <div class="audit-meta-label">Best Risk Classifier</div>
+        <div class="audit-meta-value" style="color: var(--primary);" id="audit-meta-cls">--</div>
+      </div>
+      <div class="audit-meta-card">
+        <div class="audit-meta-label">Best Yield Regressor</div>
+        <div class="audit-meta-value" style="color: var(--accent-gold);" id="audit-meta-reg">--</div>
+      </div>
+    </div>
+
+    <!-- Classification Models Card -->
+    <div class="card mb-4">
+      <div style="font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 14px;" data-i18n="audit_cls_title">
+        Risk / Success Classification Models (Target: success_label)
+      </div>
+      <div class="table-responsive">
+        <table class="data-table" id="audit-cls-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_model">Model Architecture</th>
+              <th data-i18n="th_acc">Accuracy</th>
+              <th data-i18n="th_prec">Precision</th>
+              <th data-i18n="th_rec">Recall</th>
+              <th data-i18n="th_f1">F1-Score</th>
+              <th data-i18n="th_roc_auc">ROC-AUC</th>
+              <th data-i18n="th_pr_auc">PR-AUC</th>
+              <th data-i18n="th_brier">Brier Score</th>
+            </tr>
+          </thead>
+          <tbody id="audit-cls-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Regression Models Card -->
+    <div class="card mb-4">
+      <div style="font-size: 16px; font-weight: 700; color: var(--accent-gold); margin-bottom: 14px;" data-i18n="audit_reg_title">
+        Yield Regression Models (Target: Baseline Yield kg/ha)
+      </div>
+      <div class="table-responsive mb-4">
+        <table class="data-table" id="audit-reg-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_model">Model Architecture</th>
+              <th data-i18n="th_mae">MAE (kg/ha)</th>
+              <th data-i18n="th_rmse">RMSE (kg/ha)</th>
+              <th data-i18n="th_r2">R² Score</th>
+            </tr>
+          </thead>
+          <tbody id="audit-reg-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- 2024 Holdout Test Summary -->
+      <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 10px;" data-i18n="audit_test_title">
+        Out-of-Time Test Split Evaluation (2024 Holdout)
+      </div>
+      <div class="audit-meta-grid" id="audit-test-grid" style="margin-bottom: 0;"></div>
+    </div>
+
+    <!-- Verified Data Rule Card -->
+    <div class="tolerance-callout-card">
+      <div class="tolerance-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <span>Verified Pre-Sowing Data Guarantee</span>
+      </div>
+      <p class="tolerance-body" data-i18n="audit_leakage_note">
+        Verified Data Rule: Predictions use only pre-sowing soil, weather, MSP rates, and past district records — never future harvest data.
+      </p>
+    </div>
+  </main>
+
+  <div class="floating-lang-switcher" id="floating-lang-switcher">
+    <div class="lang-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+    </div>
+    <button class="lang-btn active" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="mr">मराठी</button>
+    <button class="lang-btn" data-lang="hi">हिंदी</button>
+  </div>
+
+  <script src="js/i18n.js?v=3"></script>
+  <script src="js/charts.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+AGRICRISK AND ROI PREDICTION - FINAL ML DATASET HANDOFF
+
+Source rows: 67,826
+Labelled supervised rows: 58,185
+Unlabelled retained rows: 9,641
+Model feature count: 32
+Success 0: 22,307
+Success 1: 35,878
+Success rate: 61.66%
+
+Chronological split:
+Train 2013-2022: 47,345
+Validation 2023: 5,611
+Test 2024: 5,229
+
+Quality gates:
+Missing model-feature cells: 0
+Duplicate core records: 0
+Irrigation feature available: NO
+
+Leakage exclusions:
+- yield_kg_ha
+- yield_q_acre
+- production_tonnes
+- actual_revenue_rs_per_acre
+- revenue_vs_target_ratio
+- yield_vs_historical_baseline_ratio
+- target_revenue_rs_per_acre
+- success_label
+
+Training rule: fit encoding, imputation, scaling and feature selection on training data only.

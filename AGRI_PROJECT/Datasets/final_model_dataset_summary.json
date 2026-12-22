@@ -1,0 +1,29 @@
+{
+  "project": "AgriRisk and ROI Prediction",
+  "source_rows": 67826,
+  "labeled_rows": 58185,
+  "unlabeled_rows": 9641,
+  "feature_count": 32,
+  "target": "success_label",
+  "success_0": 22307,
+  "success_1": 35878,
+  "success_rate_percent": 61.6619,
+  "split": {
+    "train": "2013-2022",
+    "validation": "2023",
+    "test": "2024"
+  },
+  "model_feature_missing_cells": 0,
+  "duplicate_core_records": 0,
+  "irrigation_type_available": false,
+  "leakage_exclusions": [
+    "yield_kg_ha",
+    "yield_q_acre",
+    "production_tonnes",
+    "actual_revenue_rs_per_acre",
+    "revenue_vs_target_ratio",
+    "yield_vs_historical_baseline_ratio",
+    "target_revenue_rs_per_acre",
+    "success_label"
+  ]
+}
